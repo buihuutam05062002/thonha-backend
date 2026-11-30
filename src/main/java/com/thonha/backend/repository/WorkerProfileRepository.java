@@ -54,7 +54,6 @@ public interface WorkerProfileRepository extends JpaRepository<WorkerProfile, Lo
             @Param("categoryId") Long categoryId,
             @Param("city") String city);
 
-    // Ghép thợ: chỉ xét các thợ trong danh sách id (đã lọc theo vị trí GPS từ Redis)
     @Query("select distinct w from WorkerProfile w " +
             "join fetch w.user u " +
             "join w.specialties s " +
@@ -74,8 +73,6 @@ public interface WorkerProfileRepository extends JpaRepository<WorkerProfile, Lo
             @Param("excludedUserId") Long excludedUserId,
             @Param("minBalance") java.math.BigDecimal minBalance);
 
-    // ---- Số đơn đang làm: cập nhật nguyên tử bằng SQL để tránh mất cập nhật khi nhiều đơn được nhận cùng lúc.
-    // (Không dùng clearAutomatically: sẽ làm các entity khác trong cùng transaction bị detach.)
 
     @Modifying(flushAutomatically = true)
     @Query("update WorkerProfile w set w.ongoingJobsCount = w.ongoingJobsCount + 1 " +
@@ -99,15 +96,12 @@ public interface WorkerProfileRepository extends JpaRepository<WorkerProfile, Lo
             "and w.ongoingJobsCount < :max")
     int markReadyIfFree(@Param("id") Long id, @Param("max") int max);
 
-    /** Khóa dòng hồ sơ thợ để serialize các thao tác thay đổi lịch của cùng một thợ. */
     @Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
     @Query("select w from WorkerProfile w where w.id = :id")
     Optional<WorkerProfile> findByIdForUpdate(@Param("id") Long id);
 
-    /** Mỗi dòng: [ApprovalStatus, count]. */
     @Query("select w.approvalStatus, count(w) from WorkerProfile w group by w.approvalStatus")
     List<Object[]> countByApprovalStatus();
 
-    /** Số hồ sơ thợ nộp trong khoảng [from, to). */
     long countByCreatedAtGreaterThanEqualAndCreatedAtLessThan(java.time.LocalDateTime from, java.time.LocalDateTime to);
 }

@@ -10,10 +10,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
-/**
- * Khi khởi động, tạo ví cho các thợ đã được duyệt từ trước khi có tính năng ví.
- * Idempotent: chạy lại nhiều lần hay nhiều instance cùng chạy đều an toàn.
- */
+
 @Component
 @RequiredArgsConstructor
 @Slf4j
@@ -28,7 +25,7 @@ public class WalletBackfillRunner implements ApplicationRunner {
         int created = 0;
         for (Long workerProfileId : missing) {
             try {
-                walletService.ensureWallet(workerProfileId); // mỗi thợ một transaction riêng
+                walletService.ensureWallet(workerProfileId);
                 created++;
             } catch (RuntimeException e) {
                 log.error("Không tạo được ví cho thợ {}", workerProfileId, e);

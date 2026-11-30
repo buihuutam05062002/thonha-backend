@@ -10,10 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
-/**
- * Webhook SePay (báo thợ đã chuyển khoản nạp ví). Không dùng JWT: xác thực bằng header "Authorization: Apikey <SEPAY_API_KEY>".
- * SePay yêu cầu phản hồi {"success": true} (HTTP 200/201), nên không bọc ApiResponse.
- */
+
 @RestController
 @RequestMapping("/api/v1/payments/sepay")
 @Slf4j

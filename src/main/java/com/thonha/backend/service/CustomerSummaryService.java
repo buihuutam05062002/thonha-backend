@@ -7,7 +7,9 @@ import com.thonha.backend.enums.QuotationStatus;
 import com.thonha.backend.enums.RepairStatus;
 import com.thonha.backend.repository.QuotationRepository;
 import com.thonha.backend.repository.RepairRequestRepository;
+import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,10 +19,11 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class CustomerSummaryService {
-    private static final int LIMIT = 5;
-    private static final int REVIEW_WINDOW_DAYS = 30;
-    private static final List<RepairStatus> TERMINAL =
+    static final int LIMIT = 5;
+    static final int REVIEW_WINDOW_DAYS = 30;
+    static final List<RepairStatus> TERMINAL =
             List.of(RepairStatus.COMPLETED, RepairStatus.CANCELLED, RepairStatus.NOT_FOUND);
 
     private final QuotationRepository quotationRepository;

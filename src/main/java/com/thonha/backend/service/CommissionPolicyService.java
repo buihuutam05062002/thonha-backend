@@ -8,7 +8,9 @@ import com.thonha.backend.entity.CommissionPolicy;
 import com.thonha.backend.entity.ServiceCategory;
 import com.thonha.backend.repository.CommissionPolicyRepository;
 import com.thonha.backend.repository.ServiceCategoryRepository;
+import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
@@ -22,15 +24,16 @@ import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class CommissionPolicyService {
 
-    private static final BigDecimal HUNDRED = BigDecimal.valueOf(100);
+    static final BigDecimal HUNDRED = BigDecimal.valueOf(100);
 
-    private final CommissionPolicyRepository policyRepository;
-    private final ServiceCategoryRepository categoryRepository;
+    final CommissionPolicyRepository policyRepository;
+    final ServiceCategoryRepository categoryRepository;
 
     @Value("${app.commission.default-rate:10}")
-    private BigDecimal configDefaultRate;
+    BigDecimal configDefaultRate;
 
     @Transactional(readOnly = true)
     public BigDecimal resolveRatePercent(Long categoryId) {

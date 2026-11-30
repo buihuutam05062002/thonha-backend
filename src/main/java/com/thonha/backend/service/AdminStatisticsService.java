@@ -15,7 +15,9 @@ import com.thonha.backend.repository.RepairRequestRepository;
 import com.thonha.backend.repository.ReviewRepository;
 import com.thonha.backend.repository.UserRepository;
 import com.thonha.backend.repository.WorkerProfileRepository;
+import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,19 +33,20 @@ import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class AdminStatisticsService {
 
-    private static final int DEFAULT_DAYS = 30;
-    private static final int MAX_DAYS = 366;
-    private static final int TOP_LIMIT = 5;
+    static final int DEFAULT_DAYS = 30;
+    static final int MAX_DAYS = 366;
+    static final int TOP_LIMIT = 5;
 
-    private final UserRepository userRepository;
-    private final WorkerProfileRepository workerProfileRepository;
-    private final RepairRequestRepository repairRequestRepository;
-    private final PaymentTransactionRepository paymentTransactionRepository;
-    private final ReviewRepository reviewRepository;
-    private final PaymentTransactionService paymentTransactionService;
-    private final ComplaintService complaintService;
+    final UserRepository userRepository;
+    final WorkerProfileRepository workerProfileRepository;
+    final RepairRequestRepository repairRequestRepository;
+    final PaymentTransactionRepository paymentTransactionRepository;
+    final ReviewRepository reviewRepository;
+    final PaymentTransactionService paymentTransactionService;
+    final ComplaintService complaintService;
 
     @Transactional(readOnly = true)
     public AdminStatisticsResponse statistics(LocalDate from, LocalDate to) {
@@ -115,7 +118,6 @@ public class AdminStatisticsService {
         return new AdminStatisticsResponse.Reviews(avg, count);
     }
 
-    /** Mỗi ngày trong khoảng: số yêu cầu mới + doanh thu/hoa hồng đã chốt (ngày trống bằng 0). */
     private List<AdminStatisticsResponse.Daily> daily(LocalDate begin, LocalDate end,
                                                       LocalDateTime start, LocalDateTime endExclusive) {
         int days = (int) (end.toEpochDay() - begin.toEpochDay()) + 1;

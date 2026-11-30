@@ -14,6 +14,8 @@ import com.thonha.backend.repository.MatchingLogRepository;
 import com.thonha.backend.repository.RepairRequestRepository;
 import com.thonha.backend.repository.ReviewRepository;
 import com.thonha.backend.repository.WorkerProfileRepository;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,15 +28,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class WorkerDashboardService {
 
-    private static final int RECENT_ORDERS = 5;
-    private static final int WEEK_DAYS = 7;
+    static final int RECENT_ORDERS = 5;
+    static final int WEEK_DAYS = 7;
 
-    private final WorkerProfileRepository workerProfileRepository;
-    private final RepairRequestRepository repairRequestRepository;
-    private final MatchingLogRepository matchingLogRepository;
-    private final ReviewRepository reviewRepository;
+    final WorkerProfileRepository workerProfileRepository;
+    final RepairRequestRepository repairRequestRepository;
+    final MatchingLogRepository matchingLogRepository;
+    final ReviewRepository reviewRepository;
 
     public WorkerDashboardService(WorkerProfileRepository workerProfileRepository,
                                   RepairRequestRepository repairRequestRepository,

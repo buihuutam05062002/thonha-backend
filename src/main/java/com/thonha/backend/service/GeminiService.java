@@ -6,6 +6,8 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.thonha.backend.common.ApiException;
 import com.thonha.backend.common.ErrorCode;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -23,16 +25,17 @@ import java.util.List;
 
 @Service
 @Slf4j
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class GeminiService {
 
     public record InlineImage(String mimeType, byte[] data) {}
 
-    private final WebClient webClient;
-    private final ObjectMapper objectMapper;
-    private final String apiKey;
-    private final List<String> models;
-    private final int timeoutSeconds;
-    private final long totalBudgetNanos;
+    final WebClient webClient;
+    final ObjectMapper objectMapper;
+    final String apiKey;
+    final List<String> models;
+    final int timeoutSeconds;
+    final long totalBudgetNanos;
 
     public GeminiService(WebClient.Builder webClientBuilder, ObjectMapper objectMapper,
                          @Value("${gemini.api-key:}") String apiKey,

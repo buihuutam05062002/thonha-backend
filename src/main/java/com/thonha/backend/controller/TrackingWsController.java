@@ -15,12 +15,7 @@ import org.springframework.stereotype.Controller;
 import java.security.Principal;
 import java.util.Map;
 
-/**
- * Thợ gửi vị trí: SEND /app/requests/{id}/location.
- * Mọi kiểm tra (đúng thợ phụ trách, đúng trạng thái, tọa độ hợp lệ, chống gửi dày) nằm trong
- * {@link TrackingService#handleLocation}. Lỗi trả riêng cho người gửi ở /user/queue/errors
- * theo cùng định dạng {code, message} với ChatWsController.
- */
+
 @Controller
 @RequiredArgsConstructor
 @Slf4j

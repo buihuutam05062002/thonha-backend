@@ -27,7 +27,6 @@ public interface RepairRequestRepository extends JpaRepository<RepairRequest, Lo
 
     Optional<RepairRequest> findByIdAndCustomerId(Long id, Long userId);
 
-    List<RepairRequest> findByWorkerIdOrderByCreatedAtDesc(Long workerId);
 
     @Query("select r from RepairRequest r join fetch r.category join fetch r.customer where r.id = :id")
     Optional<RepairRequest> findByIdWithDetails(Long id);
@@ -35,16 +34,6 @@ public interface RepairRequestRepository extends JpaRepository<RepairRequest, Lo
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select r from RepairRequest r where r.id = :id")
     Optional<RepairRequest> findByIdForUpdate(@Param("id") Long id);
-
-
-    @Query("select r from RepairRequest r where r.customer.id = :userId and r.status in :statuses order by r.createdAt desc")
-    List<RepairRequest> findByCustomerIdAndStatusIn(Long userId, List<RepairStatus> statuses);
-
-    @Query("select r from RepairRequest r where r.worker.id = :workerId and r.status in :statuses order by r.createdAt desc")
-    List<RepairRequest> findByWorkerIdAndStatusIn(Long workerId, List<RepairStatus> statuses);
-
-    @Query("select r from RepairRequest r where r.status = :status")
-    List<RepairRequest> findByStatus(RepairStatus status);
 
     @Query("select r from RepairRequest r where r.status = :status")
     Page<RepairRequest> findByStatus(RepairStatus status, Pageable pageable);

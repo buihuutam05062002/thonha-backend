@@ -26,7 +26,9 @@ import com.thonha.backend.repository.PaymentTransactionRepository;
 import com.thonha.backend.repository.RepairRequestRepository;
 import com.thonha.backend.repository.UserRepository;
 import com.thonha.backend.security.CurrentUserProvider;
+import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -46,23 +48,24 @@ import java.util.Set;
 @Service
 @RequiredArgsConstructor
 @Slf4j
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class ComplaintService {
 
-    private static final Set<RepairStatus> COMPLAINABLE_STATUSES =
+    static final Set<RepairStatus> COMPLAINABLE_STATUSES =
             EnumSet.of(RepairStatus.MATCHED, RepairStatus.ON_THE_WAY, RepairStatus.IN_PROGRESS, RepairStatus.COMPLETED);
-    private static final List<ComplaintStatus> OPEN_STATUSES =
+    static final List<ComplaintStatus> OPEN_STATUSES =
             List.of(ComplaintStatus.PENDING, ComplaintStatus.PROCESSING);
-    private static final int TEXT_MAX = 2000;
-    private static final String IMAGE_FOLDER = "complaints";
+    static final int TEXT_MAX = 2000;
+    static final String IMAGE_FOLDER = "complaints";
 
-    private final ComplaintRepository complaintRepository;
-    private final RepairRequestRepository repairRequestRepository;
-    private final UserRepository userRepository;
-    private final PaymentTransactionRepository paymentTransactionRepository;
-    private final CurrentUserProvider currentUserProvider;
-    private final CloudinaryService cloudinaryService;
-    private final AttachmentValidator attachmentValidator;
-    private final NotificationService notificationService;
+    final ComplaintRepository complaintRepository;
+    final RepairRequestRepository repairRequestRepository;
+    final UserRepository userRepository;
+    final PaymentTransactionRepository paymentTransactionRepository;
+    final CurrentUserProvider currentUserProvider;
+    final CloudinaryService cloudinaryService;
+    final AttachmentValidator attachmentValidator;
+    final NotificationService notificationService;
 
 
     @Transactional

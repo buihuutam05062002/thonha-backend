@@ -9,6 +9,8 @@ import com.thonha.backend.dto.ai.IncidentSuggestionResponse;
 import com.thonha.backend.entity.ServiceCategory;
 import com.thonha.backend.enums.CategoryStatus;
 import com.thonha.backend.repository.ServiceCategoryRepository;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -30,19 +32,20 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class IncidentClassifierService {
 
-    private static final int MAX_IMAGES = 5;
-    private static final long MAX_IMAGE_BYTES = 5L * 1024 * 1024;
-    private static final Set<String> IMAGE_TYPES = Set.of("image/jpeg", "image/png", "image/webp");
-    private static final double MIN_CONFIDENCE = 0.5;
+    static final int MAX_IMAGES = 5;
+    static final long MAX_IMAGE_BYTES = 5L * 1024 * 1024;
+    static final Set<String> IMAGE_TYPES = Set.of("image/jpeg", "image/png", "image/webp");
+    static final double MIN_CONFIDENCE = 0.5;
 
-    private static final int AI_MAX_SIDE = 1280;
-    private static final int AI_SKIP_BELOW_BYTES = 300_000;
+    static final int AI_MAX_SIDE = 1280;
+    static final int AI_SKIP_BELOW_BYTES = 300_000;
 
-    private final GeminiService gemini;
-    private final ServiceCategoryRepository categoryRepository;
-    private final ObjectMapper objectMapper;
+    final GeminiService gemini;
+    final ServiceCategoryRepository categoryRepository;
+    final ObjectMapper objectMapper;
 
     public IncidentClassifierService(GeminiService gemini, ServiceCategoryRepository categoryRepository,
                                      ObjectMapper objectMapper) {

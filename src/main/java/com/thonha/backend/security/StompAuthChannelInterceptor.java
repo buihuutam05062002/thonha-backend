@@ -26,12 +26,9 @@ import java.util.regex.Pattern;
 public class StompAuthChannelInterceptor implements ChannelInterceptor {
 
     private static final Pattern USER_TOPIC = Pattern.compile("^/topic/user/(\\d+)/[\\w-]+$");
-    /** Hàng đợi riêng của từng user (Spring tự gắn theo Principal): tin vừa gửi + lỗi. */
     private static final Pattern USER_QUEUE = Pattern.compile("^/user/queue/(chat|errors)$");
     private static final Pattern CHAT_SEND = Pattern.compile("^/app/chats/\\d+/messages$");
-    /** Kênh vị trí của một yêu cầu: chỉ khách hoặc thợ được ghép của yêu cầu đó mới được nghe. */
     private static final Pattern REQUEST_TOPIC = Pattern.compile("^/topic/requests/(\\d+)/location$");
-    /** Gửi vị trí: chỉ thợ phụ trách (TrackingService kiểm tra tiếp trạng thái đơn). */
     private static final Pattern LOCATION_SEND = Pattern.compile("^/app/requests/(\\d+)/location$");
 
     private final JwtService jwt;
@@ -101,12 +98,7 @@ public class StompAuthChannelInterceptor implements ChannelInterceptor {
         throw new MessageDeliveryException("Không có quyền đăng ký kênh này");
     }
 
-    /**
-     * Cho SEND khi đã xác thực tới:
-     *  - /app/chats/{chatId}/messages: thuộc cuộc chat, yêu cầu còn mở... do ChatService kiểm tra.
-     *  - /app/requests/{id}/location: phải là thợ của yêu cầu; đúng trạng thái và tọa độ do TrackingService kiểm tra.
-     * Interceptor chỉ chặn sớm người lạ, luật nghiệp vụ chỉ có một chỗ để sửa.
-     */
+
     private void authorizeSend(StompHeaderAccessor accessor) {
         String destination = accessor.getDestination();
         if (accessor.getUser() == null || destination == null) {

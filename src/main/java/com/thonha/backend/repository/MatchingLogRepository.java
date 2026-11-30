@@ -13,17 +13,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface MatchingLogRepository extends JpaRepository<MatchingLog, Long> {
-    Optional<MatchingLog> findByRequestIdAndWorkerId(Long requestId, Long workerId);
 
-    List<MatchingLog> findByRequestIdOrderBySentAtDesc(Long requestId);
-
-    List<MatchingLog> findByWorkerIdAndResultIn(Long workerId, List<MatchingResult> results);
-
-    @Query("select m from MatchingLog m where m.request.id = :requestId and m.result = :result")
-    Optional<MatchingLog> findByRequestIdAndResult(Long requestId, MatchingResult result);
-
-    @Query("select m from MatchingLog m where m.worker.id = :workerId and m.result = :result and m.sentAt >= :since")
-    List<MatchingLog> findRecentByWorkerAndResult(Long workerId, MatchingResult result, LocalDateTime since);
 
     @Query("select m from MatchingLog m where m.request.id = :requestId and m.result = :result")
     List<MatchingLog> findByRequestIdAndResultList(Long requestId, MatchingResult result);
@@ -38,12 +28,6 @@ public interface MatchingLogRepository extends JpaRepository<MatchingLog, Long> 
     List<Object[]> countResponsesByWorkers(@Param("workerIds") java.util.Collection<Long> workerIds,
                                            @Param("results") java.util.Collection<MatchingResult> results,
                                            @Param("since") LocalDateTime since);
-
-    @Query("select count(m) from MatchingLog m where m.request.id = :requestId and m.result in :results")
-    long countByRequestIdAndResultIn(Long requestId, List<MatchingResult> results);
-
-    @Query("select count(m) from MatchingLog m where m.worker.id = :workerId and m.result = :result and m.sentAt >= :since")
-    long countRecentRejectionsByWorker(Long workerId, MatchingResult result, LocalDateTime since);
 
     @Query("select m from MatchingLog m where m.result = :result and m.sentAt < :dateTime")
     List<MatchingLog> findByResultAndSentAtBefore(MatchingResult result, LocalDateTime dateTime);

@@ -22,12 +22,6 @@ public class AllowedOrigins {
         List<String> all = new ArrayList<>(List.of(
                 "http://localhost:*",
                 "https://localhost:*",
-                "http://127.0.0.1:*",
-                "https://127.0.0.1:*",
-                "http://192.168.1.2:*",
-                "https://192.168.1.2:*",
-                "http://192.168.1.5:*",
-                "https://192.168.1.5:*",
                 "https://patio-yelp-retiree.ngrok-free.dev"
         )
 

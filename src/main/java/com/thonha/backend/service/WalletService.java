@@ -142,10 +142,7 @@ public class WalletService {
         post(wallet, WalletTransactionType.COMMISSION, commission.negate(), requestId, key, note, null);
     }
 
-    /**
-     * Ghi có phần thu nhập của thợ khi khách đã chuyển khoản vào tài khoản của nền tảng
-     * (tiền nằm ở nền tảng nên nền tảng "nợ" thợ phần còn lại sau hoa hồng). Mỗi đơn chỉ ghi một lần.
-     */
+
     @Transactional(propagation = Propagation.MANDATORY)
     public void creditEarning(Long workerProfileId, BigDecimal workerAmount, Long requestId,
                               String requestCode, BigDecimal ratePercent) {

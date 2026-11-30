@@ -2,6 +2,8 @@ package com.thonha.backend.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -17,11 +19,12 @@ import java.util.stream.Collectors;
 
 @Service
 @Slf4j
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class GoongService {
 
-    private final WebClient webClient;
-    private final ObjectMapper objectMapper;
-    private final String apiKey;
+    final WebClient webClient;
+    final ObjectMapper objectMapper;
+    final String apiKey;
 
     public GoongService(WebClient.Builder webClientBuilder, ObjectMapper objectMapper,
                         @Value("${app.goong.api-key}") String apiKey) {

@@ -23,13 +23,7 @@ import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
-/**
- * Thợ tự nạp tiền vào ví hoa hồng bằng chuyển khoản QR (SePay) — thay cho việc quản trị viên nạp tay.
- * <p>
- * Luồng: thợ tạo lệnh nạp -> quét QR chuyển khoản -> SePay gọi webhook -> cộng tiền vào ví.
- * Khách thanh toán trực tiếp cho thợ (tiền mặt hoặc chuyển khoản riêng), nền tảng không giữ tiền của khách;
- * hoa hồng vẫn được trừ vào ví khi đơn hoàn thành ({@link PaymentTransactionService#settleCompletedRequest}).
- */
+
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -46,7 +40,6 @@ public class WalletTopUpService {
     @Value("${app.wallet.topup-max:50000000}")
     private BigDecimal maxAmount;
 
-    /** Thợ tạo (hoặc lấy lại) lệnh nạp đang chờ cùng số tiền. */
     @Transactional
     public TopUpResponse create(Long workerUserId, BigDecimal amount) {
         WorkerProfile profile = workerProfileRepository.findByUserId(workerUserId)
@@ -69,7 +62,6 @@ public class WalletTopUpService {
         return toResponse(topUp);
     }
 
-    /** Thợ xem trạng thái một lệnh nạp của chính mình (giao diện hỏi lại định kỳ cho tới khi tiền về). */
     @Transactional(readOnly = true)
     public TopUpResponse get(Long workerUserId, Long topUpId) {
         WorkerProfile profile = workerProfileRepository.findByUserId(workerUserId)
@@ -79,11 +71,7 @@ public class WalletTopUpService {
         return toResponse(topUp);
     }
 
-    /**
-     * Xử lý webhook SePay (đã xác thực API key ở controller). Trả về nhãn kết quả để ghi log.
-     * Tiền đã vào tài khoản nền tảng và mã nạp xác định đúng thợ nên cộng đúng SỐ TIỀN THỰC NHẬN vào ví
-     * (kể cả khi thợ sửa số tiền trong app ngân hàng). Mỗi mã giao dịch SePay chỉ được cộng một lần.
-     */
+
     @Transactional
     public String handleSepayWebhook(SepayRequest payload) {
         if (payload == null || payload.getId() == null) {

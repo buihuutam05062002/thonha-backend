@@ -68,9 +68,7 @@ public class ChatService {
         this.messagingTemplate = messagingTemplate;
     }
 
-    // ---------------------------------------------------------------- truy vấn
 
-    /** Lấy (hoặc tạo) cuộc chat của một yêu cầu. Chỉ khách chủ yêu cầu và thợ được giao mới vào được. */
     @Transactional
     public ChatResponse getOrCreateByRequest(Long requestId, Long userId) {
         RepairRequest request = repairRequestRepository.findByIdWithDetails(requestId)
@@ -98,14 +96,12 @@ public class ChatService {
         return page.stream().map(MessageResponse::from).toList();
     }
 
-    /** Số tin của người kia mà người dùng này chưa xem trong cuộc chat. */
     @Transactional(readOnly = true)
     public long unseenCount(Long chatId, Long userId) {
         Chat chat = requireMember(chatId, userId);
         return messageRepository.countByChatIdAndSenderIdNotAndSeenFalse(chat.getId(), userId);
     }
 
-    // ---------------------------------------------------------------- gửi / đã xem
 
     @Transactional
     public MessageResponse sendMessage(Long chatId, Long userId, String content, List<MultipartFile> files) {
@@ -161,7 +157,6 @@ public class ChatService {
         return response;
     }
 
-    /** Đánh dấu mọi tin của người kia là đã xem. */
     @Transactional
     public void markSeen(Long chatId, Long userId) {
         Chat chat = requireMember(chatId, userId);
@@ -172,7 +167,6 @@ public class ChatService {
         }
     }
 
-    // ---------------------------------------------------------------- nội bộ
 
     private Chat requireMember(Long chatId, Long userId) {
         Chat chat = chatRepository.findByIdWithDetails(chatId)
@@ -204,7 +198,6 @@ public class ChatService {
                 .build();
     }
 
-    /** Đẩy realtime SAU KHI COMMIT; lỗi WebSocket không được làm hỏng việc gửi tin. */
     private void push(Long recipientUserId, ChatEvent event) {
         if (messagingTemplate == null) {
             return;

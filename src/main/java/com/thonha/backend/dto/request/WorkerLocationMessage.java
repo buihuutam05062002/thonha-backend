@@ -1,10 +1,13 @@
 package com.thonha.backend.dto.request;
 
+import lombok.AccessLevel;
 import lombok.Data;
+import lombok.experimental.FieldDefaults;
 
 @Data
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class WorkerLocationMessage {
-    private Long requestId;
-    private Double workerLat;
-    private Double workerLng;
+    Long requestId;
+    Double workerLat;
+    Double workerLng;
 }
