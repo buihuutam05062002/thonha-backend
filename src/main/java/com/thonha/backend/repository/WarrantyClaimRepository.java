@@ -20,8 +20,7 @@ public interface WarrantyClaimRepository extends JpaRepository<WarrantyClaim, Lo
     
     Optional<WarrantyClaim> findByIdAndWorkerUserId(Long id, Long userId);
     
-    boolean existsByRequestIdAndStatusIn(Long requestId, Collection<WarrantyStatus> statuses);
-    
+
     long countByWorkerUserIdAndStatusIn(Long userId, Collection<WarrantyStatus> statuses);
     
     List<WarrantyClaim> findByRequestCustomerIdOrderByCreatedAtDesc(Long customerId);

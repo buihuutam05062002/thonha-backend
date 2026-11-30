@@ -20,7 +20,6 @@ public class AiController {
         this.classifier = classifier;
     }
 
-    /** Phân loại sự cố từ mô tả + ảnh (multipart: "description", "files"). Cần đăng nhập. */
     @PostMapping(value = "/classify-incident", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<ApiResponse<IncidentSuggestionResponse>> classifyIncident(
             @RequestParam(value = "description", required = false) String description,

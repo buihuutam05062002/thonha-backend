@@ -19,25 +19,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Theo dõi vị trí thợ theo thời gian thực qua WebSocket (/app/requests/{id}/location -> /topic/requests/{id}/location).
- *
- * Lưu ý: service này KHÔNG đổi trạng thái yêu cầu. Việc chuyển MATCHED -> ON_THE_WAY (kèm thông báo cho khách)
- * do {@link RepairRequestService#updateStatusByWorker} đảm nhiệm để luật chuyển trạng thái chỉ có một chỗ.
- */
+
 @Service
 public class TrackingService {
 
-    /** Chỉ theo dõi vị trí khi thợ đã được ghép và chưa bắt đầu sửa. */
     private static final List<RepairStatus> TRACKABLE = List.of(RepairStatus.MATCHED, RepairStatus.ON_THE_WAY);
-    /** Tốc độ trung bình dùng để ước tính thời gian đến (km/h) - xe máy trong nội thành. */
     private static final double AVG_SPEED_KMH = 25.0;
-    /** Bỏ qua tin gửi quá dày (tối đa 1 tin/giây cho mỗi yêu cầu). */
     private static final long MIN_INTERVAL_MS = 1000;
 
     private final RepairRequestRepository requests;
     private final SimpMessagingTemplate broker;
-    /** Vị trí gần nhất của từng yêu cầu (lưu trong RAM, mất khi restart - đủ cho theo dõi tức thời). */
     private final Map<Long, TrackingEvent> last = new ConcurrentHashMap<>();
 
     public TrackingService(RepairRequestRepository requests, SimpMessagingTemplate broker) {
@@ -45,7 +36,6 @@ public class TrackingService {
         this.broker = broker;
     }
 
-    /** Thợ gửi vị trí -> kiểm tra quyền -> tính khoảng cách/ETA -> phát cho khách. */
     @Transactional(readOnly = true)
     public void handleLocation(Long requestId, Long userId, LocationMessage m) {
         if (m == null || m.lat() == null || m.lng() == null
@@ -81,7 +71,6 @@ public class TrackingService {
         broker.convertAndSend("/topic/requests/" + requestId + "/location", ev);
     }
 
-    /** Khách (hoặc thợ được ghép) xem ảnh chụp theo dõi hiện tại. */
     @Transactional(readOnly = true)
     public TrackingSnapshot snapshot(Long requestId, Long userId) {
         if (!canView(userId, false, requestId)) {
@@ -107,7 +96,6 @@ public class TrackingService {
                 worker, loc);
     }
 
-    /** Các đơn thợ đang thực hiện (để thợ chọn đơn chia sẻ vị trí). */
     @Transactional(readOnly = true)
     public List<ActiveJob> activeJobs(Long userId) {
         return requests.findActiveByWorkerUser(userId, TRACKABLE).stream()

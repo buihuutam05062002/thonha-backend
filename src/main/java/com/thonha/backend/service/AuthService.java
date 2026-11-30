@@ -16,6 +16,8 @@ import com.thonha.backend.repository.RefreshTokenRepository;
 import com.thonha.backend.repository.RoleRepository;
 import com.thonha.backend.repository.UserRepository;
 import com.thonha.backend.security.JwtService;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,16 +32,17 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.multipart.MultipartFile;
 
 @Service
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class AuthService {
-    private static final long AVATAR_MAX_BYTES = 10L * 1024 * 1024; // khớp giới hạn 10MB ở FE
-    private final UserRepository userRepository;
-    private final RoleRepository roleRepository;
-    private final RefreshTokenRepository refreshTokenRepository;
-    private final PasswordEncoder passwordEncoder;
-    private final JwtService jwtService;
-    private final long refreshDays;
-    private final CloudinaryService cloudinaryService;
-    private final AttachmentValidator attachmentValidator;
+    static final long AVATAR_MAX_BYTES = 10L * 1024 * 1024;
+    final UserRepository userRepository;
+    final RoleRepository roleRepository;
+    final RefreshTokenRepository refreshTokenRepository;
+    final PasswordEncoder passwordEncoder;
+    final JwtService jwtService;
+    final long refreshDays;
+    final CloudinaryService cloudinaryService;
+    final AttachmentValidator attachmentValidator;
 
     public AuthService(UserRepository userRepository,
                        RoleRepository roleRepository,

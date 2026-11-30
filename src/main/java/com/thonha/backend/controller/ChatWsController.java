@@ -16,14 +16,7 @@ import org.springframework.stereotype.Controller;
 import java.security.Principal;
 import java.util.Map;
 
-/**
- * Gửi tin nhắn chữ qua WebSocket: SEND /app/chats/{chatId}/messages  với body {"content": "..."}.
- * Controller chỉ chuyển tiếp sang {@link ChatService#sendMessage} nên mọi kiểm tra nghiệp vụ vẫn ở một chỗ.
- *
- * - Người nhận được đẩy tin mới ở /topic/user/{userId}/chat (do ChatService phát, sau khi commit).
- * - Người gửi nhận lại tin đã lưu ở /user/queue/chat (xác nhận, có id/sentAt thật).
- * - Lỗi trả riêng cho người gửi ở /user/queue/errors theo định dạng {code, message}.
- */
+
 @Controller
 @RequiredArgsConstructor
 @Slf4j

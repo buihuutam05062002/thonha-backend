@@ -1,14 +1,3 @@
-    -- =====================================================================
--- ThoNha - Repair service marketplace
--- Database schema (MySQL 8 / InnoDB), generated from ThoNha_EN.drawio
--- NOTE: enum values, VARCHAR lengths and DECIMAL precisions are not in the
---       diagram; they are sensible defaults - adjust to your needs.
--- =====================================================================
-
--- Select your target database in the client before running this script
--- (or run these two lines first, separately):
---   CREATE DATABASE IF NOT EXISTS thonha CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
---   USE thonha;
 
 SET
 FOREIGN_KEY_CHECKS = 0;

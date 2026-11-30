@@ -53,7 +53,7 @@ public class WarrantyService {
     private final WarrantyNotifier notifier;
     private final QuotationRepository quotationRepository;
 
-    // ===================== Customer =====================
+
 
     @Transactional
     public WarrantyClaimResponse createClaim(Long customerId, CreateWarrantyClaimRequest data,
@@ -113,7 +113,7 @@ public class WarrantyService {
         return claims.stream().map(WarrantyClaimResponse::from).toList();
     }
 
-    // ===================== Worker =====================
+
     
     @Transactional(readOnly = true)
     public List<WarrantyClaimResponse> listForWorker(Long workerUserId, String tab, String keyword) {

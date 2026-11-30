@@ -23,14 +23,14 @@ public class DataInitializer {
                                 @Value("${app.admin.full-name:Administrator}") String fullName,
                                 @Value("${app.admin.phone:0900000000}") String phone) {
         return args -> {
-            // Create default roles
+
             for (String r : new String[]{Role.ADMIN, Role.CUSTOMER, Role.WORKER}) {
                 if (roles.findByName(r).isEmpty()) {
                     roles.save(new Role(r));
                 }
             }
             
-            // Create admin user if not exists
+
             if (users.existsByEmailIgnoreCase(email)) return;
             User u = new User();
             u.setFullName(fullName);

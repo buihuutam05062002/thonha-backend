@@ -23,15 +23,9 @@ public interface PaymentTransactionRepository extends JpaRepository<PaymentTrans
 
     boolean existsByRequestIdAndStatus(Long requestId, TransactionStatus status);
 
-    /** Giao dịch chuyển khoản mới nhất của đơn theo trạng thái (dùng để tái sử dụng mã QR đang chờ). */
-    Optional<PaymentTransaction> findFirstByRequestIdAndPaymentMethodAndStatusOrderByIdDesc(
-            Long requestId, PaymentMethod method, TransactionStatus status);
-
     List<PaymentTransaction> findByRequestIdAndPaymentMethodAndStatus(
             Long requestId, PaymentMethod method, TransactionStatus status);
 
-    /** Chống xử lý trùng một giao dịch của SePay (SePay có thể gọi webhook nhiều lần). */
-    boolean existsByGatewayTransactionCode(String gatewayTransactionCode);
 
     @Query("select t.request.id from PaymentTransaction t where t.id = :id")
     Optional<Long> findRequestId(@Param("id") Long id);
@@ -52,7 +46,6 @@ public interface PaymentTransactionRepository extends JpaRepository<PaymentTrans
                          @Param("from") LocalDateTime from,
                          @Param("to") LocalDateTime to);
 
-    /** Như summarize nhưng chỉ tính các giao dịch của đơn do một thợ phụ trách. */
     @Query("select count(t) as orders, sum(t.amount) as gross, sum(t.commissionAmount) as commission, " +
             "sum(t.workerAmount) as workerTotal " +
             "from PaymentTransaction t " +

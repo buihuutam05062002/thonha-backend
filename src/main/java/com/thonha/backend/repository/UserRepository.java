@@ -15,8 +15,6 @@ public interface UserRepository extends JpaRepository<User, Long>, JpaSpecificat
 
     Optional<User> findByPhoneNumber(String phone);
 
-    Optional<User> findByUsername(String username);
-
     boolean existsByEmailIgnoreCase(String email);
 
     boolean existsByPhoneNumber(String phone);

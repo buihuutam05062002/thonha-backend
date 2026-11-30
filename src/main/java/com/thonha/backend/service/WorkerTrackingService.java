@@ -5,7 +5,9 @@ import com.thonha.backend.dto.response.WorkerLocationUpdate;
 import com.thonha.backend.entity.RepairRequest;
 import com.thonha.backend.enums.RepairStatus;
 import com.thonha.backend.repository.RepairRequestRepository;
+import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
@@ -14,9 +16,10 @@ import org.springframework.transaction.annotation.Transactional;
 @Slf4j
 @Service
 @RequiredArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class WorkerTrackingService {
-    private final RepairRequestRepository repairRequestRepository;
-    private final SimpMessagingTemplate messagingTemplate;
+     final RepairRequestRepository repairRequestRepository;
+     final SimpMessagingTemplate messagingTemplate;
     
     @Transactional(readOnly = true)
     public void forwardLocation(Long workerUserId, WorkerLocationMessage message){

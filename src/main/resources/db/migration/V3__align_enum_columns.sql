@@ -1,7 +1,3 @@
--- Đồng bộ các cột ENUM của V1 với enum Java (@Enumerated(EnumType.STRING)).
--- V1 dùng giá trị chữ thường / tên cũ (vd 'pending', 'assigned', 'timeout'), Java ghi PENDING_MATCH, MATCHED, EXPIRED...
--- nên INSERT/UPDATE bị lỗi "Data truncated". Chuyển sang VARCHAR rồi quy đổi dữ liệu cũ (nếu có).
--- Phạm vi: các bảng mà module Khách hàng dùng (repair_request, matching_log, users, service_category).
 
 -- repair_request
 ALTER TABLE repair_request

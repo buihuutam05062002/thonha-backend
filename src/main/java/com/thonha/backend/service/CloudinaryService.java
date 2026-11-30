@@ -2,14 +2,17 @@ package com.thonha.backend.service;
 
 import com.cloudinary.Cloudinary;
 import com.cloudinary.utils.ObjectUtils;
+import lombok.AccessLevel;
+import lombok.experimental.FieldDefaults;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 @Service
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class CloudinaryService {
 
-    private final Cloudinary cloudinary;
+    final Cloudinary cloudinary;
 
     public CloudinaryService(
             @Value("${app.cloudinary.url:}") String cloudinaryUrl

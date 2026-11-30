@@ -19,7 +19,6 @@ public interface WorkerScheduleRepository extends JpaRepository<WorkerSchedule, 
 
     long countByWorkerProfileIdAndWorkDate(Long workerProfileId, LocalDate workDate);
 
-    /** Có khung giờ nào của thợ trong ngày chồng lên [start, end) không (bỏ qua excludeId khi sửa). */
     @Query("select count(s) > 0 from WorkerSchedule s where s.workerProfile.id = :workerId and s.workDate = :date " +
             "and s.startTime < :end and s.endTime > :start and (:excludeId is null or s.id <> :excludeId)")
     boolean existsOverlap(@Param("workerId") Long workerId, @Param("date") LocalDate date,
